@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!-- Quiz page (added in Milestone 2): a self-assessment on the web browser -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz | The Web Browser</title>
+  <!-- the css, one file for the whole site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- the menu -->
+    <header class="site-header">
+      <h1 id="site-title">The Web Browser</h1>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="topic-history.html">History</a>
+          <a href="topic-howitworks.html">How It Works</a>
+          <a href="topic-platform.html">Platform &amp; Market</a>
+          <a href="topic-ai.html">AI in Browser</a>
+          <a href="key-concepts.html">Key Concepts</a>
+          <a href="references.html">References</a>
+          <a href="quiz.html" class="active">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main id="main">
+      <h2>Self-Assessment Quiz</h2>
+      <p>
+        This quiz checks what you took in from the pages of this site. It has ten
+        questions and you have ten minutes. You need 70% to pass. There is no
+        penalty for a wrong answer, and you can reset and retake the quiz any
+        time.
+      </p>
+
+      <!-- the form has no action or method because all of the processing
+           happens in the browser (client side), so nothing is sent to a
+           server -->
+      <form id="quiz">
+
+        <!-- the timer, the time-out note, and the two buttons -->
+        <div class="quiz-bar">
+          <span id="timer">10:00</span>
+          <!-- the note starts hidden by the stylesheet and JavaScript
+               switches it on when the ten minutes run out -->
+          <span id="timeOutNote" class="timeout-note">
+            Time expired &mdash; the quiz was submitted automatically.
+          </span>
+          <button type="button" class="btn btn-check" id="checkBtn">Check Answers</button>
+          <button type="button" class="btn btn-reset" id="resetBtn">Reset / Retake</button>
+        </div>
+
+        <!-- the result appears here, at the top of the page, after you submit -->
+        <div id="results"></div>
+
+        <!-- ============ the questions ============ -->
+
+        <!-- Q1: multiple choice (a radio group, one answer) -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q1</span>
+            <span class="q-type">Multiple choice</span>
+            <span class="q-text" id="q1-label">Who invented the web and its first browser, WorldWideWeb?</span>
+          </div>
+          <div class="option"><input type="radio" name="q1" id="q1-a" value="andreessen"><label for="q1-a">Marc Andreessen</label></div>
+          <div class="option"><input type="radio" name="q1" id="q1-b" value="berners-lee"><label for="q1-b">Sir Tim Berners-Lee</label></div>
+          <div class="option"><input type="radio" name="q1" id="q1-c" value="bina"><label for="q1-c">Eric Bina</label></div>
+          <div class="option"><input type="radio" name="q1" id="q1-d" value="gates"><label for="q1-d">Bill Gates</label></div>
+        </div>
+
+        <!-- Q2: multiple choice -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q2</span>
+            <span class="q-type">Multiple choice</span>
+            <span class="q-text" id="q2-label">What does DNS do for a browser?</span>
+          </div>
+          <div class="option"><input type="radio" name="q2" id="q2-a" value="dns"><label for="q2-a">It turns a domain name into the IP address of the server that holds the page</label></div>
+          <div class="option"><input type="radio" name="q2" id="q2-b" value="encrypt"><label for="q2-b">It encrypts the connection so data cannot be read</label></div>
+          <div class="option"><input type="radio" name="q2" id="q2-c" value="render"><label for="q2-c">It renders the page into pixels on the screen</label></div>
+          <div class="option"><input type="radio" name="q2" id="q2-d" value="cache"><label for="q2-d">It stores a copy of the page for later</label></div>
+        </div>
+
+        <!-- Q3: multiple choice -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q3</span>
+            <span class="q-type">Multiple choice</span>
+            <span class="q-text" id="q3-label">Which rendering engine does Apple's Safari use?</span>
+          </div>
+          <div class="option"><input type="radio" name="q3" id="q3-a" value="blink"><label for="q3-a">Blink</label></div>
+          <div class="option"><input type="radio" name="q3" id="q3-b" value="gecko"><label for="q3-b">Gecko</label></div>
+          <div class="option"><input type="radio" name="q3" id="q3-c" value="webkit"><label for="q3-c">WebKit</label></div>
+          <div class="option"><input type="radio" name="q3" id="q3-d" value="v8"><label for="q3-d">V8</label></div>
+        </div>
+
+        <!-- Q4: multiple choice -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q4</span>
+            <span class="q-type">Multiple choice</span>
+            <span class="q-text" id="q4-label">Which JavaScript engine do Chrome and Edge run?</span>
+          </div>
+          <div class="option"><input type="radio" name="q4" id="q4-a" value="spidermonkey"><label for="q4-a">SpiderMonkey</label></div>
+          <div class="option"><input type="radio" name="q4" id="q4-b" value="jsc"><label for="q4-b">JavaScriptCore</label></div>
+          <div class="option"><input type="radio" name="q4" id="q4-c" value="v8"><label for="q4-c">V8</label></div>
+          <div class="option"><input type="radio" name="q4" id="q4-d" value="gecko"><label for="q4-d">Gecko</label></div>
+        </div>
+
+        <!-- Q5: fill in the blank (a text input) -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q5</span>
+            <span class="q-type">Fill in the blank</span>
+            <span class="q-text" id="q5-label">The step that works out the size and position of every box is called ______ .</span>
+          </div>
+          <p class="hint">Type one word.</p>
+          <input type="text" id="q5" class="blank-input" autocomplete="off">
+        </div>
+
+        <!-- Q6: fill in the blank (a text input) -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q6</span>
+            <span class="q-type">Fill in the blank</span>
+            <span class="q-text" id="q6-label">The in-memory tree a browser builds from the HTML is called the ______ .</span>
+          </div>
+          <p class="hint">Type the name (an acronym is fine).</p>
+          <input type="text" id="q6" class="blank-input" autocomplete="off">
+        </div>
+
+        <!-- Q7: multi-selection (a checkbox group, more than one correct) -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q7</span>
+            <span class="q-type">Select all that apply</span>
+            <span class="q-text" id="q7-label">Which of these are steps in the rendering pipeline?</span>
+          </div>
+          <p class="hint">Choose every correct answer.</p>
+          <div class="option"><input type="checkbox" name="q7" id="q7-a" value="parse"><label for="q7-a">Parse</label></div>
+          <div class="option"><input type="checkbox" name="q7" id="q7-b" value="layout"><label for="q7-b">Layout</label></div>
+          <div class="option"><input type="checkbox" name="q7" id="q7-c" value="paint"><label for="q7-c">Paint</label></div>
+          <div class="option"><input type="checkbox" name="q7" id="q7-d" value="composite"><label for="q7-d">Composite</label></div>
+          <div class="option"><input type="checkbox" name="q7" id="q7-e" value="compile"><label for="q7-e">Compile</label></div>
+          <div class="option"><input type="checkbox" name="q7" id="q7-f" value="decrypt"><label for="q7-f">Decrypt</label></div>
+        </div>
+
+        <!-- Q8: multi-selection (a checkbox group) -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q8</span>
+            <span class="q-type">Select all that apply</span>
+            <span class="q-text" id="q8-label">Which are features of the modern web platform that let a browser run apps or use the device?</span>
+          </div>
+          <p class="hint">Choose every correct answer.</p>
+          <div class="option"><input type="checkbox" name="q8" id="q8-a" value="wasm"><label for="q8-a">WebAssembly (Wasm)</label></div>
+          <div class="option"><input type="checkbox" name="q8" id="q8-b" value="service"><label for="q8-b">Service workers (progressive web apps)</label></div>
+          <div class="option"><input type="checkbox" name="q8" id="q8-c" value="geo"><label for="q8-c">Geolocation API</label></div>
+          <div class="option"><input type="checkbox" name="q8" id="q8-d" value="push"><label for="q8-d">Push notifications</label></div>
+          <div class="option"><input type="checkbox" name="q8" id="q8-e" value="activex"><label for="q8-e">ActiveX controls</label></div>
+          <div class="option"><input type="checkbox" name="q8" id="q8-f" value="ftp"><label for="q8-f">FTP transfers</label></div>
+        </div>
+
+        <!-- Q9: a dropdown (select), one answer -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q9</span>
+            <span class="q-type">Choose one</span>
+            <span class="q-text" id="q9-label">In what year did Google Chrome first come out?</span>
+          </div>
+          <select id="q9" name="q9">
+            <option value="">Choose an answer&hellip;</option>
+            <option value="2003">2003</option>
+            <option value="2004">2004</option>
+            <option value="2008">2008</option>
+            <option value="2010">2010</option>
+          </select>
+        </div>
+
+        <!-- Q10: a listbox (a multi-select select), more than one answer -->
+        <div class="q-block">
+          <div class="q-head">
+            <span class="q-number">Q10</span>
+            <span class="q-type">Select all that apply</span>
+            <span class="q-text" id="q10-label">Select every statement that is true about the browser market and platform today.</span>
+          </div>
+          <p class="hint">Hold Ctrl (or Cmd) and click to pick more than one.</p>
+          <select id="q10" name="q10" multiple size="5">
+            <option value="c1">Chrome is the most used browser in the world</option>
+            <option value="c2">Microsoft Edge now runs on Chromium</option>
+            <option value="c3">Mozilla Firefox uses the Blink engine</option>
+            <option value="c4">Only a few engines are used by almost every browser today</option>
+            <option value="c5">A browser can only display plain text, no images or apps</option>
+          </select>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- the footer -->
+    <footer class="site-footer">
+      This is a class project for IT&nbsp;3203, Intro to Web Development (Fall 2026).
+      &nbsp;|&nbsp;
+      <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">
+        Class website: ksuweb.github.io/IT3203/
+      </a>
+    </footer>
+  </div>
+
+  <!-- one JS file for the quiz, loaded at the end so the page is ready -->
+  <script src="js/quiz.js"></script>
+</body>
+</html>

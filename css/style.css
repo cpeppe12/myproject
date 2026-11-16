@@ -4,6 +4,7 @@
 /* the base look */
 body {
   font-size: 16px;
+  line-height: 1.7;
   color: #2c2c2c;
   background-color: #ffffff;
 }
@@ -28,6 +29,7 @@ img {
 /* headings and text */
 h1, h2, h3 {
   color: #1f3a5f;
+  line-height: 1.25;
 }
 
 h1 { font-size: 24px; }
@@ -36,33 +38,31 @@ h3 { font-size: 17px; }
 
 p {
   margin: 0 0 12px 0;
+  line-height: 1.7;
 }
 
 ul, ol {
   margin: 0 0 12px 1.4rem;
+  line-height: 1.7;
 }
 
-/* center the page and stop it from being too wide */
-#main {
-  width: 80%;
-  max-width: 800px;
-  margin: auto;
-  padding: 15px 20px;
-}
-
-/* the header and footer center the same way so they line up */
-.site-header {
-  width: 80%;
-  max-width: 800px;
-  margin: auto;
-  padding: 15px 20px 0 20px;
-}
-
+/* center the page bands and stop them from being too wide.
+   the header, main area and footer all need this, so it is one rule. */
+#main,
+.site-header,
 .site-footer {
   width: 80%;
   max-width: 800px;
   margin: auto;
   padding: 15px 20px;
+}
+
+/* the header sits tighter at the top */
+.site-header {
+  padding-bottom: 0;
+}
+
+.site-footer {
   /* a thin line above the footer */
   border-top: 1px solid #d9dde3;
 }
@@ -94,13 +94,13 @@ ul, ol {
 
 /* when you hover a menu item it turns orange */
 .main-nav a:hover {
-  color: white;
+  color: #3a2400;
   background-color: rgb(255, 140, 0);
 }
 
 /* the page you are on is filled in orange */
 .main-nav a.active {
-  color: white;
+  color: #3a2400;
   background-color: rgb(255, 140, 0);
 }
 
@@ -136,4 +136,194 @@ th {
 
 .site-footer a:hover {
   color: rgb(255, 140, 0);
+}
+
+
+/* ============================================================
+   QUIZ  --  the self-assessment quiz added in Milestone 2
+   ============================================================ */
+
+/* the row that holds the timer and the two buttons. flexbox is
+   the layout Module 5b recommends for a form. */
+.quiz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+/* the 10-minute countdown. Its colour is set from JavaScript
+   (Module 5a: changing an element's style), so the red warning
+   state does not need a rule of its own here. */
+#timer {
+  font-family: Consolas, monospace;
+  font-size: 18px;
+  font-weight: bold;
+  color: #1f3a5f;
+  white-space: nowrap;
+}
+
+/* the note that shows when the ten minutes run out. It starts
+   hidden here and JavaScript switches it on, so there is no
+   inline style in the markup. */
+.timeout-note {
+  color: #c0392b;
+  font-size: 14px;
+  display: none;
+}
+
+/* one question, kept apart from the others */
+.q-block {
+  border: 1px solid #d9dde3;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: #ffffff;
+}
+
+/* the question text and the kind of question (the badge) */
+.q-head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.q-number {
+  font-weight: bold;
+  color: #1f3a5f;
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.q-type {
+  font-size: 12px;
+  color: #ffffff;
+  background: #1f3a5f;
+  padding: 2px 8px;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+.q-text {
+  font-weight: bold;
+  color: #2c2c2c;
+}
+
+/* one choice in a radio or checkbox group (a row) */
+.option {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+}
+.option input {
+  margin: 0 8px 0 0;
+  cursor: pointer;
+}
+.option label {
+  cursor: pointer;
+  color: #2c2c2c;
+}
+
+/* the fill-in-the-blank text box, the dropdown and the listbox
+   all want the same box look, so the shared parts are written
+   once in a grouped rule */
+.blank-input, select {
+  font-size: 1em;
+  padding: 6px 8px;
+  border: 1px solid #d9dde3;
+  background: #ffffff;
+}
+
+.blank-input {
+  min-width: 160px;
+}
+
+/* the submit (check) and reset buttons */
+.btn {
+  font-size: 1em;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+/* check answers -- the primary action, in the site's orange */
+.btn-check {
+  background: rgb(255, 140, 0);
+  color: #3a2400;
+}
+.btn-check:hover {
+  background: rgb(230, 118, 0);
+}
+/* reset -- the secondary action, an outline so the two are not
+   confused for each other */
+.btn-reset {
+  background: #ffffff;
+  color: #1f3a5f;
+  border: 1px solid #1f3a5f;
+}
+.btn-reset:hover {
+  background: #eef2f6;
+}
+
+/* ---- the results that show after submitting ---- */
+#results {
+  margin-top: 8px;
+}
+
+/* the top banner: pass or fail, total score, time.
+   Its background is green or red, set from JavaScript. */
+.result-banner {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  background: #1f3a5f;
+}
+.result-banner h2 {
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+.result-banner .stats {
+  font-size: 15px;
+}
+
+/* a per-question row in the results list */
+.res-row {
+  border: 1px solid #d9dde3;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+.res-row .q-number { margin-right: 6px; }
+
+/* the coloured left edge and the badge say the same thing, so
+   they are driven by one class: correct is green, incorrect red */
+.res-row.correct {
+  border-left: 4px solid #1a7d33;
+}
+.res-row.incorrect {
+  border-left: 4px solid #c0392b;
+}
+.res-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  color: #ffffff;
+  margin-left: 8px;
+}
+.res-badge.correct {
+  background: #1a7d33;
+}
+.res-badge.incorrect {
+  background: #c0392b;
+}
+.res-your {
+  color: #c0392b;
+}
+.res-answer {
+  color: #1a7d33;
+}
+
+/* the small instruction line under a question */
+.hint {
+  font-size: 13px;
+  color: #666666;
+  margin: 0 0 8px 0;
 }

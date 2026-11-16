@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- key concepts -->
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Key Concepts | The Web Browser</title>
@@ -11,21 +11,23 @@
     <!-- the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-      <nav class="main-nav">
-        <a href="index.html">Home</a>
-        <a href="topic-history.html">History</a>
-        <a href="topic-howitworks.html">How It Works</a>
-        <a href="topic-platform.html">Platform &amp; Market</a>
-        <a href="key-concepts.html" class="active">Key Concepts</a>
-        <a href="references.html">References</a>
-        <a href="about.html">About</a>
-      </nav>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="topic-history.html">History</a>
+          <a href="topic-howitworks.html">How It Works</a>
+          <a href="topic-platform.html">Platform &amp; Market</a>
+          <a href="topic-ai.html">AI in Browser</a>
+          <a href="key-concepts.html" class="active">Key Concepts</a>
+          <a href="references.html">References</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
     </header>
 
     <main id="main">
         <h2>Key Concepts</h2>
         <p>
-          The seven ideas that matter most for understanding what a web browser is
+          The core ideas that matter most for understanding what a web browser is
           and how it works.
         </p>
 
@@ -93,6 +95,25 @@
             own separate process, so if one page is buggy or exploited it cannot
             easily damage the rest of the browser or the computer. HTTPS, memory
             safety and process isolation all work together to keep the user safe.
+          </p>
+        </section>
+
+    <section class="card">
+          <h3>8. WebAssembly (Wasm)</h3>
+          <p>
+            WebAssembly is a way to run compiled, almost native code in the
+            browser. It is used for heavy jobs, like video editing or 3D, and it
+            also lets a page run a small AI model without slowing things down.
+          </p>
+        </section>
+
+        <section class="card">
+          <h3>9. Service Workers and PWA</h3>
+          <p>
+            A service worker is a small program a browser runs in the background.
+            It can cache a page so the site works offline, and it is what makes a
+            progressive web app (PWA) installable on the home screen like a normal
+            app.
           </p>
         </section>
 

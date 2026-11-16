@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- Topic page 4: AI in the browser (added in Milestone 2) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI in the Browser | The Web Browser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- the menu -->
+    <header class="site-header">
+      <h1 id="site-title">The Web Browser</h1>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="topic-history.html">History</a>
+          <a href="topic-howitworks.html">How It Works</a>
+          <a href="topic-platform.html">Platform &amp; Market</a>
+          <a href="topic-ai.html" class="active">AI in Browser</a>
+          <a href="key-concepts.html">Key Concepts</a>
+          <a href="references.html">References</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main id="main">
+      <h2>AI in the Browser</h2>
+      <p>
+        Browsers have started to put AI models right into the page. A few years
+        ago, a web app that needed AI had to send text to a server and wait for
+        the answer to come back. Now many browsers can run a model on the device
+        itself, and the newest ones are trying to do things for you on
+        their own.
+      </p>
+
+      <section class="card">
+        <h3>Why Put the AI in the Browser</h3>
+        <p>
+          The main reason is privacy. When the model runs on your own device, the
+          text you type never leaves it. It is not sent to a company's server to
+          be read or stored. It is also faster, because there is no round trip
+          over the network, and it costs the website nothing per request.
+        </p>
+        <p>
+          It also fits the browser as a platform, which is the same idea as the
+          Platform &amp; Market page. A browser can already run apps and use the
+          camera and microphone, so running a model is just another API a web app
+          can call. WebGPU is the main reason this works, because it gives a page access to
+          the graphics card, so the model can use the GPU and run fast.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>What the Main Browsers Are Doing</h3>
+        <p>
+          The three main browsers take three different routes. Here is the short
+          version.
+        </p>
+        <table>
+          <caption>How the main browsers approach AI (2026)</caption>
+          <thead>
+            <tr><th>Browser</th><th>What it has</th><th>Where it runs</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chrome</td>
+              <td>Gemini Nano and the built-in AI APIs</td>
+              <td>On the device</td>
+            </tr>
+            <tr>
+              <td>Safari</td>
+              <td>Apple Intelligence and Foundation Models</td>
+              <td>On the device</td>
+            </tr>
+            <tr>
+              <td>Firefox</td>
+              <td>Open, on-device Translations</td>
+              <td>On the device</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Chrome</strong> ships a small model called Gemini Nano and gives
+          web pages a way to use it through JavaScript. The Prompt API lets a page
+          ask a question in normal language and get an answer from the model.
+          There are also APIs for summarizing a page, translating text, and
+          rewriting or finishing writing. The Prompt API became stable in 2026,
+          first for extensions and then for the web.
+        </p>
+        <p>
+          Not every machine can run it. Chrome wants either a GPU with more than
+          4 GB of video memory, or a CPU with at least 16 GB of RAM and four
+          cores. If a device is too weak, the browser falls back to a server
+          instead.
+        </p>
+        <p>
+          <strong>Safari</strong> uses Apple Intelligence, which runs an on-device
+          model of about 3 billion parameters tuned for Apple's own chips. Apple
+          opened the model up to developers through the Foundation Models
+          framework, a native Swift API, and uses it for features in Safari like
+          Smart Search. It first arrived with iOS 18.1, iPadOS 18.1
+          and macOS Sequoia 15.1.
+        </p>
+        <p>
+          <strong>Firefox</strong> takes a different path. Instead of shipping its
+          own model, Mozilla uses an open project called Translations, which runs
+          on the device with a translator called Bergamot (based on an open model
+          called Marian). The text never leaves the device, and the code is open.
+          Mozilla did add an AI prompt bar at one point, but it took it out in
+          2025 after criticism.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Agentic Browsers</h3>
+        <p>
+          The newest wave is not just answering questions &mdash; it is doing
+          things. An agentic browser has an AI agent that can read a page and act
+          for you, clicking buttons, filling in forms, and moving from page to
+          page to finish a task.
+        </p>
+        <p>
+          Several came out in 2025 and 2026. Perplexity launched Comet in July
+          2025 as a full browser with an agent mode. OpenAI has an agentic mode in
+          its ChatGPT browser (Atlas), and Google added Gemini to Chrome.
+          Microsoft's Edge has Copilot, and others like Opera Neon, Arc and Dia
+          have added AI agents too.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Things to Watch</h3>
+        <ul>
+          <li><strong>Privacy is a trade-off.</strong> An on-device model keeps
+            your text private, but an agentic browser often has to send things to
+            a server to work.</li>
+          <li><strong>Security.</strong> An agent that acts as you can be tricked
+            by a malicious page, a problem people call prompt injection.
+            Giving an AI the power to click and type opens up new ways to be
+            attacked.</li>
+          <li><strong>Consolidation.</strong> Only the big engine makers, Chrome
+            and Apple, can ship a fast on-device model. Smaller browsers mostly
+            rely on a server, which keeps the web leaning toward a few
+            companies.</li>
+          <li><strong>Hardware and power.</strong> The models need RAM and often a
+            dedicated chip, so older and cheaper devices cannot run them and fall
+            back to a server.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      This is a class project for IT&nbsp;3203, Intro to Web Development (Fall 2026).
+      &nbsp;|&nbsp;
+      <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">
+        Class website: ksuweb.github.io/IT3203/
+      </a>
+    </footer>
+  </div>
+</body>
+</html>
