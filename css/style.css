@@ -1,5 +1,16 @@
 /* style for my web browser website.
-   one file, linked at the top of every page. */
+   one file, linked at the top of every page.
+
+   Milestone 3 makes the site mobile first. The base rules below
+   are the phone layout (small screen first). The two media
+   queries at the end add the tablet layout at 640px and the
+   desktop layout at 900px, so the page grows into more space
+   instead of being a desktop page squeezed onto a phone. */
+
+/* the colours used across the site, written as literals:
+   navy #1f3a5f, body text #2c2c2c, link blue #2a5f8a,
+   orange rgb(255, 140, 0), pale blue rgb(216, 245, 254),
+   border grey #d9dde3, green #1a7d33, red #c0392b. */
 
 /* the base look */
 body {
@@ -13,6 +24,9 @@ body {
 a {
   color: #2a5f8a;
   text-decoration: none;
+  /* a long URL (the references page has several) wraps instead of
+     pushing the whole page sideways on a phone */
+  overflow-wrap: break-word;
 }
 
 /* when you hover a link it turns orange */
@@ -20,10 +34,25 @@ a:hover {
   color: rgb(255, 140, 0);
 }
 
-/* images fit inside the page */
+/* images fit inside the page and never grow past their real
+   size. max-width is used instead of width so a small image is
+   not stretched and blurred (Module 6a, adaptive images). */
 img {
-  width: 100%;
+  display: block;
+  max-width: 100%;
   height: auto;
+}
+
+/* a picture and its caption */
+figure {
+  margin: 0 0 15px 0;
+}
+
+figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555555;
+  margin-top: 6px;
 }
 
 /* headings and text */
@@ -32,7 +61,7 @@ h1, h2, h3 {
   line-height: 1.25;
 }
 
-h1 { font-size: 24px; }
+h1 { font-size: 22px; }
 h2 { font-size: 20px; }
 h3 { font-size: 17px; }
 
@@ -46,15 +75,15 @@ ul, ol {
   line-height: 1.7;
 }
 
-/* center the page bands and stop them from being too wide.
-   the header, main area and footer all need this, so it is one rule. */
+/* center the page bands. On a phone the band is the full width,
+   so width is left auto and only the padding is set. The tablet
+   and desktop media queries below give them a width. */
 #main,
 .site-header,
 .site-footer {
-  width: 80%;
-  max-width: 800px;
+  width: auto;
   margin: auto;
-  padding: 15px 20px;
+  padding: 14px 16px;
 }
 
 /* the header sits tighter at the top */
@@ -69,27 +98,87 @@ ul, ol {
 
 #site-title {
   color: #1f3a5f;
-  font-size: 22px;
+  font-size: 20px;
 }
 
-/* the menu at the top of the page */
-.main-nav {
+/* ============================================================
+   MOBILE MENU  --  the toggle pattern (Module 6b)
+   On a phone the menu starts closed to save screen space. The
+   checkbox holds the open/closed state, the label is the
+   hamburger button, and the :checked rule shows the menu when
+   the box is ticked. No JavaScript is needed.
+   ============================================================ */
+
+/* the checkbox is kept off screen but still in the page so the
+   label can control it and a keyboard can still reach it */
+.nav-toggle {
+  position: absolute;
+  left: -9999px;
+}
+
+/* the visible button. It is only shown on a phone; the tablet
+   and desktop layouts hide it and show the full menu. */
+.nav-toggle-label {
+  display: inline-block;
+  padding: 10px 14px;
+  margin: 6px 0 10px 0;
   background-color: rgb(216, 245, 254);
-  padding: 5px 10px;
-  margin: 10px 0;
-  /* flex puts the links in one row and wraps them if it gets too wide */
-  display: flex;
-  flex-wrap: wrap;
+  border: 1px solid #1f3a5f;
+  cursor: pointer;
 }
 
-/* each menu item is a little box */
-.main-nav a {
+.nav-toggle-icon {
+  display: inline-block;
+  width: 24px;
+  vertical-align: middle;
+}
+
+/* the three lines of the hamburger icon */
+.nav-toggle-bar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px 0;
+  background-color: #1f3a5f;
+}
+
+.nav-toggle-text {
   color: #1f3a5f;
-  padding: 5px 10px;
-  margin-right: 5px;
+  font-weight: bold;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+/* the menu at the top of the page. It is hidden until the
+   toggle is ticked. */
+.main-nav {
+  display: none;
+  background-color: rgb(216, 245, 254);
+  padding: 8px;
+  margin: 0 0 10px 0;
+}
+
+/* the open state: the checkbox is ticked, so show the menu as a
+   column of full-width buttons */
+.nav-toggle:checked ~ .main-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+/* each menu item is a little box. On a phone it fills the width
+   so the tap target is big (Module 6b, touch-friendly menu). */
+.main-nav a {
+  display: block;
+  color: #1f3a5f;
+  padding: 12px 14px;
+  margin: 0 0 6px 0;
   background-color: lightyellow;
   border-left: 2px solid darkblue;
   border-right: 2px solid darkblue;
+}
+
+.main-nav a:last-child {
+  margin-bottom: 0;
 }
 
 /* when you hover a menu item it turns orange */
@@ -109,11 +198,21 @@ ul, ol {
   margin-bottom: 15px;
 }
 
-/* tables */
+/* ============================================================
+   TABLES  --  a wide table scrolls inside its own box instead
+   of making the whole page scroll sideways on a phone.
+   ============================================================ */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 15px;
+  margin-bottom: 0;
   border: 1px solid #d9dde3;
 }
 
@@ -140,16 +239,17 @@ th {
 
 
 /* ============================================================
-   QUIZ  --  the self-assessment quiz added in Milestone 2
+   QUIZ  --  the self-assessment quiz from Milestone 2, made
+   touch friendly in Milestone 3.
    ============================================================ */
 
-/* the row that holds the timer and the two buttons. flexbox is
-   the layout Module 5b recommends for a form. */
+/* the row that holds the timer and the two buttons. On a phone
+   it stacks, so the timer is on its own line and the buttons
+   are full width under it. */
 .quiz-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   margin-bottom: 18px;
 }
 
@@ -162,6 +262,7 @@ th {
   font-weight: bold;
   color: #1f3a5f;
   white-space: nowrap;
+  margin-bottom: 8px;
 }
 
 /* the note that shows when the ten minutes run out. It starts
@@ -171,6 +272,7 @@ th {
   color: #c0392b;
   font-size: 14px;
   display: none;
+  margin-bottom: 8px;
 }
 
 /* one question, kept apart from the others */
@@ -184,6 +286,7 @@ th {
 /* the question text and the kind of question (the badge) */
 .q-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   margin-bottom: 8px;
 }
@@ -206,40 +309,58 @@ th {
   color: #2c2c2c;
 }
 
-/* one choice in a radio or checkbox group (a row) */
+/* one choice in a radio or checkbox group. The whole row is the
+   tap target, so a finger does not have to hit the small circle
+   (Module 6b, touch-friendly form controls). */
 .option {
   display: flex;
   align-items: center;
-  padding: 4px 0;
+  padding: 10px 6px;
+  border-bottom: 1px solid #eef2f6;
+}
+.option:last-child {
+  border-bottom: none;
 }
 .option input {
-  margin: 0 8px 0 0;
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0 0;
   cursor: pointer;
 }
 .option label {
   cursor: pointer;
   color: #2c2c2c;
+  width: 100%;
 }
 
 /* the fill-in-the-blank text box, the dropdown and the listbox
    all want the same box look, so the shared parts are written
-   once in a grouped rule */
+   once in a grouped rule. font-size 16px stops iOS Safari from
+   zooming in when the box gets focus. */
 .blank-input, select {
-  font-size: 1em;
-  padding: 6px 8px;
+  font-size: 16px;
+  padding: 10px;
   border: 1px solid #d9dde3;
   background: #ffffff;
+  width: 100%;
 }
 
 .blank-input {
   min-width: 160px;
 }
 
-/* the submit (check) and reset buttons */
+select[multiple] {
+  height: auto;
+}
+
+/* the submit (check) and reset buttons. On a phone they are
+   full width and tall enough for a finger. */
 .btn {
-  font-size: 1em;
+  font-size: 16px;
   font-weight: bold;
-  padding: 8px 16px;
+  width: 100%;
+  padding: 12px 16px;
+  margin: 0 0 8px 0;
   border: 1px solid transparent;
   cursor: pointer;
 }
@@ -326,4 +447,105 @@ th {
   font-size: 13px;
   color: #666666;
   margin: 0 0 8px 0;
+}
+
+
+/* ============================================================
+   TABLET  --  from 640px wide. The menu opens into a row, the
+   page bands get a width, and the quiz bar goes back onto one
+   line. This is the first of the two media queries.
+   ============================================================ */
+
+@media screen and (min-width: 640px) {
+
+  #main,
+  .site-header,
+  .site-footer {
+    width: 90%;
+    max-width: 800px;
+    padding: 15px 20px;
+  }
+
+  .site-header {
+    padding-bottom: 0;
+  }
+
+  /* the hamburger and its checkbox are not needed now; the
+     full menu is always visible */
+  .nav-toggle-label {
+    display: none;
+  }
+  .nav-toggle {
+    display: none;
+  }
+
+  /* the menu is a row that wraps if it runs out of room. The
+     second selector keeps the row layout even if the box was
+     left ticked on a phone before the screen was widened. */
+  .main-nav,
+  .nav-toggle:checked ~ .main-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 5px 10px;
+    margin: 10px 0;
+  }
+
+  .main-nav a {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 0 5px 0 0;
+  }
+
+  .quiz-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #timer {
+    margin-bottom: 0;
+  }
+
+  .btn {
+    width: auto;
+    margin: 0;
+  }
+
+  .blank-input,
+  select {
+    width: auto;
+  }
+
+  .option {
+    padding: 6px 0;
+  }
+}
+
+
+/* ============================================================
+   DESKTOP  --  from 900px wide. The page returns to the
+   Milestone 2 desktop width and type size. This is the second
+   media query.
+   ============================================================ */
+
+@media screen and (min-width: 900px) {
+
+  #main,
+  .site-header,
+  .site-footer {
+    width: 80%;
+    max-width: 800px;
+  }
+
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  h3 { font-size: 17px; }
+
+  #site-title {
+    font-size: 22px;
+  }
+
+  .main-nav a {
+    padding: 5px 10px;
+  }
 }

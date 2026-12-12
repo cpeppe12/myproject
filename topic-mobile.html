@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Topic page 5: browsers on mobile (added in Milestone 3) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browsers on Mobile | The Web Browser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- the top, with the title, the menu button and the menu -->
+    <header class="site-header">
+      <h1 id="site-title">The Web Browser</h1>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html">How It Works</a>
+        <a href="topic-platform.html">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html" class="active">Browsers on Mobile</a>
+        <a href="key-concepts.html">Key Concepts</a>
+        <a href="references.html">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <h2>Browsers on Mobile</h2>
+      <p>
+        The browser most people use is on a phone. This page looks at which
+        mobile browsers people actually use, how a mobile browser differs from
+        a desktop one, and what those differences mean for building a website.
+      </p>
+
+      <section class="card">
+        <h3>Mobile Is Now the Main Screen</h3>
+        <p>
+          Mobile devices carry more web traffic than desktops. StatCounter put
+          mobile at about <strong>62%</strong> of worldwide web traffic in
+          November 2026, with desktop at about 38%. That changes the starting
+          point for a website. A phone is not a smaller desktop; for most
+          visitors it is the <strong>default</strong> way to read a page.
+        </p>
+        <p>
+          Mobile sessions are also different in shape. They are shorter and more
+          focused, they are usually in <strong>portrait</strong>, and they are
+          driven by <strong>touch</strong> rather than a mouse. A design that
+          only works with a wide window and a pointer misses the main audience.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>The Mobile Browser Market</h3>
+        <p>
+          The mobile browser market is even more concentrated than the desktop
+          one. These are the worldwide shares for October 2026 from StatCounter.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>Worldwide mobile browser market share, October 2026</caption>
+            <thead>
+              <tr><th>Browser</th><th>Share</th><th>Engine</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Google Chrome</td><td>70.4%</td><td>Blink</td></tr>
+              <tr><td>Apple Safari</td><td>21.9%</td><td>WebKit</td></tr>
+              <tr><td>Samsung Internet</td><td>3.2%</td><td>Blink</td></tr>
+              <tr><td>Opera</td><td>1.9%</td><td>Blink</td></tr>
+              <tr><td>UC Browser</td><td>0.9%</td><td>mostly Blink</td></tr>
+              <tr><td>Mozilla Firefox</td><td>0.6%</td><td>Gecko (Android)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Chrome and Safari together account for more than <strong>92%</strong>
+          of mobile browsing. That is a smaller field than desktop, where Edge
+          and Firefox still have a visible share. The global number also hides
+          big regional differences. In the United States, Chrome and Safari are
+          almost tied (about 49% to 45%). In India, Chrome is around 90%. A site
+          built for one country can therefore meet a very different browser mix
+          in another.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>One Engine Under Every iPhone Browser</h3>
+        <p>
+          The market table lists Safari at about 22%, but that number sells
+          WebKit short. Apple requires every browser on iOS to use its
+          <strong>WebKit</strong> engine. Chrome, Firefox and Edge on an iPhone
+          are all WebKit inside, with their own interface on top, so almost every
+          iPhone visitor is a WebKit visitor whether they opened Safari or not.
+        </p>
+        <p>
+          That rule has started to move. The European Union's Digital Markets Act
+          pushed Apple to allow alternative browser engines, and the option
+          arrived with iOS 17.4 in 2024. Japan passed a similar requirement. So
+          far, though, no major browser has shipped a non-WebKit version of its
+          iPhone app at wide scale. For now the practical rule for a developer is
+          still the same: test WebKit if the site is meant for iPhones.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>How a Mobile Browser Differs from a Desktop Browser</h3>
+        <p>
+          A mobile browser runs the same web platform, but the conditions around
+          it are different. These differences are what a responsive design is
+          responding to.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>Mobile constraints and the design response</caption>
+            <thead>
+              <tr><th>Constraint</th><th>What it does</th><th>Design response</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Small, portrait viewport</td>
+                <td>The page is narrow and can become very tall</td>
+                <td>Single-column layout, fluid widths, no sideways scrolling</td>
+              </tr>
+              <tr>
+                <td>Touch input</td>
+                <td>No hover, and fingers are less precise than a mouse</td>
+                <td>Large tap targets, visible feedback, no hover-only content</td>
+              </tr>
+              <tr>
+                <td>Virtual keyboard</td>
+                <td>Covers part of the screen and makes typing slow</td>
+                <td>Fewer text boxes, simple controls, 16px inputs so iOS does not zoom</td>
+              </tr>
+              <tr>
+                <td>Default viewport</td>
+                <td>Without a viewport tag the phone assumes a 980px page</td>
+                <td>Set <code>width=device-width</code> and let media queries work</td>
+              </tr>
+              <tr>
+                <td>Slower, variable network</td>
+                <td>Pages load more slowly and connections change</td>
+                <td>Smaller images, less script, content that still reads while loading</td>
+              </tr>
+              <tr>
+                <td>Changing browser chrome</td>
+                <td>The address bar and toolbars change the visible height</td>
+                <td>Avoid fixed heights; let content flow</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>What This Means for Building a Site</h3>
+        <p>
+          The mobile browser is the reason responsive design exists. The site
+          should send the same HTML everywhere and let CSS adapt the
+          presentation. On this site that means a viewport meta tag on every
+          page, a mobile-first stylesheet with breakpoints at 640px and 900px, a
+          menu that collapses into a button, images that shrink but never
+          stretch, tables that scroll inside their own box, and form controls
+          large enough to tap.
+        </p>
+        <p>
+          Search adds a practical reason. Google completed its switch to
+          <strong>mobile-first indexing</strong> on July 5, 2024. Google now
+          crawls, indexes and ranks the mobile version of a page. Content that
+          is hidden or unusable on a phone can therefore hurt the page even for
+          people searching on a desktop. A mobile-friendly site is not just a
+          nicer experience; it is the version search engines judge.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Looking Ahead</h3>
+        <ul>
+          <li><strong>Installed web apps.</strong> Progressive web apps let a site
+            run offline and launch from the home screen, which narrows the gap
+            with a native app.</li>
+          <li><strong>AI on the phone.</strong> The on-device models described on
+            the AI in the Browser page matter most on mobile, where the model has
+            to fit in a phone's memory and battery budget.</li>
+          <li><strong>New screen shapes.</strong> Foldables change width while the
+            page is open, which rewards fluid layouts and content-based
+            breakpoints over fixed device widths.</li>
+          <li><strong>More engine choice in Europe and Japan.</strong> If
+            alternative iPhone engines ship at scale, the WebKit-only assumption
+            will weaken, but it has not happened yet.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      This is a class project for IT&nbsp;3203, Intro to Web Development (Fall 2026).
+      &nbsp;|&nbsp;
+      <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">
+        Class website: ksuweb.github.io/IT3203/
+      </a>
+    </footer>
+  </div>
+</body>
+</html>

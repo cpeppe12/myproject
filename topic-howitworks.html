@@ -3,25 +3,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How It Works | The Web Browser</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
-    <!-- the menu -->
+    <!-- the top, with the title, the menu button and the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-        <nav class="main-nav">
-          <a href="index.html">Home</a>
-          <a href="topic-history.html">History</a>
-          <a href="topic-howitworks.html" class="active">How It Works</a>
-          <a href="topic-platform.html">Platform &amp; Market</a>
-          <a href="topic-ai.html">AI in Browser</a>
-          <a href="key-concepts.html">Key Concepts</a>
-          <a href="references.html">References</a>
-          <a href="quiz.html">Quiz</a>
-          <a href="about.html">About</a>
-        </nav>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html" class="active">How It Works</a>
+        <a href="topic-platform.html">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html">Browsers on Mobile</a>
+        <a href="key-concepts.html">Key Concepts</a>
+        <a href="references.html">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
     </header>
 
     <main id="main">
@@ -90,17 +110,19 @@
             engines, but now three main ones are used.
           </p>
           <!-- a table -->
-          <table>
-            <caption>Modern rendering engines</caption>
-            <thead>
-              <tr><th>Engine</th><th>Used by</th><th>Made by</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Gecko</td><td>Firefox</td><td>Mozilla</td></tr>
-              <tr><td>Blink</td><td>Chrome, Edge</td><td>Google</td></tr>
-              <tr><td>WebKit</td><td>Safari</td><td>Apple</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <caption>Modern rendering engines</caption>
+              <thead>
+                <tr><th>Engine</th><th>Used by</th><th>Made by</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Gecko</td><td>Firefox</td><td>Mozilla</td></tr>
+                <tr><td>Blink</td><td>Chrome, Edge</td><td>Google</td></tr>
+                <tr><td>WebKit</td><td>Safari</td><td>Apple</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p>
             Chrome used WebKit at first but split it into Blink in 2013, and
             Microsoft Edge switched to Chromium/Blink in 2019. Only Firefox (Gecko)
@@ -119,17 +141,19 @@
             just-in-time (JIT) compilation to run it fast.
           </p>
           <!-- a table -->
-          <table>
-            <caption>JavaScript engines</caption>
-            <thead>
-              <tr><th>Engine</th><th>Browser</th><th>Made by</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>V8</td><td>Chrome (and Edge)</td><td>Google</td></tr>
-              <tr><td>SpiderMonkey</td><td>Firefox</td><td>Mozilla</td></tr>
-              <tr><td>JavaScriptCore</td><td>Safari</td><td>Apple</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <caption>JavaScript engines</caption>
+              <thead>
+                <tr><th>Engine</th><th>Browser</th><th>Made by</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>V8</td><td>Chrome (and Edge)</td><td>Google</td></tr>
+                <tr><td>SpiderMonkey</td><td>Firefox</td><td>Mozilla</td></tr>
+                <tr><td>JavaScriptCore</td><td>Safari</td><td>Apple</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
     </main>

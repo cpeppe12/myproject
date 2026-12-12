@@ -3,25 +3,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Key Concepts | The Web Browser</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
-    <!-- the menu -->
+    <!-- the top, with the title, the menu button and the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-        <nav class="main-nav">
-          <a href="index.html">Home</a>
-          <a href="topic-history.html">History</a>
-          <a href="topic-howitworks.html">How It Works</a>
-          <a href="topic-platform.html">Platform &amp; Market</a>
-          <a href="topic-ai.html">AI in Browser</a>
-          <a href="key-concepts.html" class="active">Key Concepts</a>
-          <a href="references.html">References</a>
-          <a href="quiz.html">Quiz</a>
-          <a href="about.html">About</a>
-        </nav>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html">How It Works</a>
+        <a href="topic-platform.html">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html">Browsers on Mobile</a>
+        <a href="key-concepts.html" class="active">Key Concepts</a>
+        <a href="references.html">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
     </header>
 
     <main id="main">
@@ -114,6 +134,33 @@
             It can cache a page so the site works offline, and it is what makes a
             progressive web app (PWA) installable on the home screen like a normal
             app.
+          </p>
+        </section>
+
+        <section class="card">
+          <h3>10. Responsive Web Design (RWD)</h3>
+          <p>
+            Responsive web design is the approach of building one page that
+            adapts to any screen width. Ethan Marcotte defined it with three
+            parts: a <strong>fluid grid</strong> sized in percentages, flexible
+            <strong>images</strong> capped at their real size, and
+            <strong>media queries</strong> that switch the layout at set widths.
+            A responsive site reads without sideways scrolling, resizing or
+            zooming.
+          </p>
+        </section>
+
+        <section class="card">
+          <h3>11. Viewport and Mobile-First</h3>
+          <p>
+            The <strong>viewport</strong> is the visible area of the page. A
+            phone assumes it is 980px wide unless the page sets
+            <code>&lt;meta name="viewport" content="width=device-width,
+            initial-scale=1"&gt;</code>, which is also what makes media queries
+            fire at the real device width. <strong>Mobile-first</strong> means
+            writing the small-screen styles as the default and adding wider
+            layouts with <code>min-width</code> queries, so the design starts
+            with the main audience and grows from there.
           </p>
         </section>
 

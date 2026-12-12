@@ -3,6 +3,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Web Browser | Home</title>
   <!-- the css, one file for the whole site -->
   <link rel="stylesheet" href="css/style.css">
@@ -12,20 +15,37 @@
   <!-- everything on the page -->
   <div class="page">
 
-    <!-- the top, with the title and the menu -->
+    <!-- the top, with the title, the menu button and the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-        <nav class="main-nav">
-          <a href="index.html" class="active">Home</a>
-          <a href="topic-history.html">History</a>
-          <a href="topic-howitworks.html">How It Works</a>
-          <a href="topic-platform.html">Platform &amp; Market</a>
-          <a href="topic-ai.html">AI in Browser</a>
-          <a href="key-concepts.html">Key Concepts</a>
-          <a href="references.html">References</a>
-          <a href="quiz.html">Quiz</a>
-          <a href="about.html">About</a>
-        </nav>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html">How It Works</a>
+        <a href="topic-platform.html">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html">Browsers on Mobile</a>
+        <a href="key-concepts.html">Key Concepts</a>
+        <a href="references.html">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
     </header>
 
     <!-- the main part -->
@@ -67,6 +87,8 @@
           <li>sandbox</li>
           <li>WebAssembly and PWA</li>
           <li>on-device AI</li>
+          <li>responsive design and mobile-first</li>
+          <li>viewport</li>
         </ul>
       </section>
 
@@ -78,6 +100,7 @@
           <li><a href="topic-howitworks.html">How a Browser Works (fetching, parsing and rendering)</a></li>
           <li><a href="topic-platform.html">Security, the Modern Web Platform, Market and the Future</a></li>
           <li><a href="topic-ai.html">AI in the Browser</a></li>
+          <li><a href="topic-mobile.html">Browsers on Mobile</a></li>
           <li><a href="key-concepts.html">Key Concepts</a></li>
           <li><a href="references.html">References and Resources</a></li>
           <li><a href="quiz.html">Self-Assessment Quiz</a></li>

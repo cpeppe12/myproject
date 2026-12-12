@@ -3,25 +3,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>References &amp; Resources | The Web Browser</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
-    <!-- the menu -->
+    <!-- the top, with the title, the menu button and the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-        <nav class="main-nav">
-          <a href="index.html">Home</a>
-          <a href="topic-history.html">History</a>
-          <a href="topic-howitworks.html">How It Works</a>
-          <a href="topic-platform.html">Platform &amp; Market</a>
-          <a href="topic-ai.html">AI in Browser</a>
-          <a href="key-concepts.html">Key Concepts</a>
-          <a href="references.html" class="active">References</a>
-          <a href="quiz.html">Quiz</a>
-          <a href="about.html">About</a>
-        </nav>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html">How It Works</a>
+        <a href="topic-platform.html">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html">Browsers on Mobile</a>
+        <a href="key-concepts.html">Key Concepts</a>
+        <a href="references.html" class="active">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
     </header>
 
     <main id="main">
@@ -60,6 +80,18 @@
               <a href="https://developer.apple.com/apple-intelligence/" target="_blank" rel="noopener">https://developer.apple.com/apple-intelligence/</a></li>
             <li>Mozilla &mdash; Firefox Translations.
               <a href="https://github.com/mozilla/firefox-translations" target="_blank" rel="noopener">https://github.com/mozilla/firefox-translations</a></li>
+            <li>StatCounter Global Stats &mdash; Mobile Browser Market Share.
+              <a href="https://gs.statcounter.com/browser-market-share/mobile/worldwide" target="_blank" rel="noopener">https://gs.statcounter.com/browser-market-share/mobile/worldwide</a></li>
+            <li>StatCounter Global Stats &mdash; Desktop vs. Mobile Market Share.
+              <a href="https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide/" target="_blank" rel="noopener">https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide/</a></li>
+            <li>Google Search Central &mdash; Mobile-first indexing best practices.
+              <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing" target="_blank" rel="noopener">https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing</a></li>
+            <li>Apple Developer &mdash; Using alternative browser engines in the European Union.
+              <a href="https://developer.apple.com/support/alternative-browser-engines" target="_blank" rel="noopener">https://developer.apple.com/support/alternative-browser-engines</a></li>
+            <li>MDN Web Docs &mdash; Responsive design.
+              <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design</a></li>
+            <li>web.dev &mdash; Responsive web design basics.
+              <a href="https://web.dev/articles/responsive-web-design-basics" target="_blank" rel="noopener">https://web.dev/articles/responsive-web-design-basics</a></li>
           </ol>
         </section>
 

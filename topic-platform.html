@@ -3,25 +3,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Milestone 3: tell a phone to use the device width, not a
+       980px virtual screen. Without this the media queries never fire. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platform &amp; Market | The Web Browser</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
-    <!-- the menu -->
+    <!-- the top, with the title, the menu button and the menu -->
     <header class="site-header">
       <h1 id="site-title">The Web Browser</h1>
-        <nav class="main-nav">
-          <a href="index.html">Home</a>
-          <a href="topic-history.html">History</a>
-          <a href="topic-howitworks.html">How It Works</a>
-          <a href="topic-platform.html" class="active">Platform &amp; Market</a>
-          <a href="topic-ai.html">AI in Browser</a>
-          <a href="key-concepts.html">Key Concepts</a>
-          <a href="references.html">References</a>
-          <a href="quiz.html">Quiz</a>
-          <a href="about.html">About</a>
-        </nav>
+
+      <!-- Milestone 3: the mobile menu toggle. The checkbox holds
+           the open/closed state, the label is the hamburger button,
+           and CSS shows the menu with :checked. No JavaScript is
+           needed, and on a tablet or desktop the button is hidden
+           and the full menu is shown. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="nav-toggle-icon">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="topic-history.html">History</a>
+        <a href="topic-howitworks.html">How It Works</a>
+        <a href="topic-platform.html" class="active">Platform &amp; Market</a>
+        <a href="topic-ai.html">AI in Browser</a>
+        <a href="topic-mobile.html">Browsers on Mobile</a>
+        <a href="key-concepts.html">Key Concepts</a>
+        <a href="references.html">References</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
     </header>
 
     <main id="main">
@@ -81,39 +101,43 @@
             dominates the market.
           </p>
           <!-- a table -->
-          <table>
-            <caption>Approximate global browser market share, 2026</caption>
-            <thead>
-              <tr><th>Browser</th><th>About share (2026)</th><th>Engine</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Google Chrome</td><td>~65&ndash;69%</td><td>Blink</td></tr>
-              <tr><td>Apple Safari</td><td>~15&ndash;16%</td><td>WebKit</td></tr>
-              <tr><td>Microsoft Edge</td><td>~5&ndash;6%</td><td>Blink</td></tr>
-              <tr><td>Mozilla Firefox</td><td>~3%</td><td>Gecko</td></tr>
-              <tr><td>Others (Samsung, Opera, etc.)</td><td>the rest</td><td>mostly Blink</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <caption>Approximate global browser market share, 2026</caption>
+              <thead>
+                <tr><th>Browser</th><th>About share (2026)</th><th>Engine</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Google Chrome</td><td>~65&ndash;69%</td><td>Blink</td></tr>
+                <tr><td>Apple Safari</td><td>~15&ndash;16%</td><td>WebKit</td></tr>
+                <tr><td>Microsoft Edge</td><td>~5&ndash;6%</td><td>Blink</td></tr>
+                <tr><td>Mozilla Firefox</td><td>~3%</td><td>Gecko</td></tr>
+                <tr><td>Others (Samsung, Opera, etc.)</td><td>the rest</td><td>mostly Blink</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <!-- People and organizations -->
         <section class="card">
           <h3>People &amp; Organizations</h3>
-          <table>
-            <caption>Key people and organizations behind the browsers</caption>
-            <thead>
-              <tr><th>Person / Company</th><th>What they have to do with browsers</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Sir Tim Berners-Lee</td><td>Invented the web (1989) and its first browser.</td></tr>
-              <tr><td>Marc Andreessen</td><td>Co-made Mosaic (1993) and co-founded Netscape.</td></tr>
-              <tr><td>Google</td><td>Makes Chrome and the Blink and V8 engines.</td></tr>
-              <tr><td>Mozilla</td><td>Makes Firefox (Gecko); a non-profit focused on an open web.</td></tr>
-              <tr><td>Apple</td><td>Makes Safari and the WebKit engine.</td></tr>
-              <tr><td>Microsoft</td><td>Used to make Internet Explorer; now makes Edge (Chromium).</td></tr>
-              <tr><td>WHATWG / W3C</td><td>The groups that set the web standards.</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <caption>Key people and organizations behind the browsers</caption>
+              <thead>
+                <tr><th>Person / Company</th><th>What they have to do with browsers</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sir Tim Berners-Lee</td><td>Invented the web (1989) and its first browser.</td></tr>
+                <tr><td>Marc Andreessen</td><td>Co-made Mosaic (1993) and co-founded Netscape.</td></tr>
+                <tr><td>Google</td><td>Makes Chrome and the Blink and V8 engines.</td></tr>
+                <tr><td>Mozilla</td><td>Makes Firefox (Gecko); a non-profit focused on an open web.</td></tr>
+                <tr><td>Apple</td><td>Makes Safari and the WebKit engine.</td></tr>
+                <tr><td>Microsoft</td><td>Used to make Internet Explorer; now makes Edge (Chromium).</td></tr>
+                <tr><td>WHATWG / W3C</td><td>The groups that set the web standards.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <!-- Antitrust -->

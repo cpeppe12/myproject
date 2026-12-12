@@ -61,7 +61,7 @@ var questions = [
     answerText: "layout (also called reflow)" },
 
   { id: "q6", type: "blank",
-    accept: ["dom", "document object model"],
+    accept: ["dom", "the dom", "document object model", "the document object model"],
     answerText: "the DOM (the Document Object Model)" },
 
   /* multi-selection: more than one answer is correct */
