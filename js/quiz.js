@@ -2,12 +2,12 @@
    quiz.js  --  self-assessment quiz for The Web Browser
    Class project IT 3203, Milestone 2.
 
-   This is client-side form processing (Module 5): everything
+   This is client-side form processing: everything
    happens in the browser, there is no action or method that
    sends the data to a server, so we use type="button" and a
    click event handler instead of a submit button.
 
-   The script uses the same patterns the course teaches:
+   The script uses these patterns:
      - id on every control so it can be read with getElementById
      - name on the radio / checkbox groups so they behave as
        one group
@@ -23,8 +23,7 @@ var PASS_MARK = 70;              // a score of 70 out of 100 passes
 var POINTS = 10;                // 10 questions, 10 points each = 100
 
 /* Where the timer started and how long the user took, in
-   milliseconds. These are read with Date, which the course
-   covers, so the recorded time is exact even if the display
+   milliseconds. These are read with Date, so the recorded time is exact even if the display
    is only updated once a second. */
 var startTime = 0;
 var elapsed = 0;
@@ -92,11 +91,9 @@ var questions = [
    submits the quiz on its own so the time limit is enforced.
 
    The countdown repeats on a timer, which needs setInterval and
-   clearInterval. Those are not in the Module 4 or 5 material,
-   but the requirement to limit the quiz to ten minutes needs
-   something that runs again every second, and there is no
-   taught DOM event that does that. The Date object that times
-   the elapsed minutes is from Module 4.
+   clearInterval. A ten-minute limit needs something that runs again
+   every second, and no DOM event fires on its own. The Date object
+   times the elapsed minutes.
    ---------------------------------------------------------------- */
 function startTimer() {
   startTime = Date.now();          // when the quiz began
@@ -115,9 +112,8 @@ function updateTimer() {
   var timer = document.getElementById("timer");
   timer.textContent = formatTime(remaining);
 
-  // the last minute turns the timer red. This is Module 5a's
-  // "change an element's style from JavaScript"
-  // (element.style.property = value), so the warning state needs
+  // the last minute turns the timer red. It sets
+  // element.style.property = value, so the warning state needs
   // no extra rule in the stylesheet.
   if (remaining <= 60) {
     timer.style.color = "#c0392b";
@@ -193,7 +189,7 @@ function getSelect(id) {
 }
 
 /* a listbox: the selectedOptions collection holds only the chosen
-   rows, which is the pattern the course covers. */
+   rows, which is the pattern used here. */
 function getListbox(id) {
   var picked = [];
   var opts = document.getElementById(id).selectedOptions;
@@ -308,7 +304,7 @@ function showResults(total, perQuestion) {
   var banner = document.createElement("div");
   banner.className = "result-banner";
   // green for a pass, red for a fail, using color to carry the
-  // result (Module 5a: setting an element's style from JS)
+  // result (setting an element's style from JS)
   if (passed) {
     banner.style.background = "#1a7d33";
   } else {
@@ -424,8 +420,8 @@ function enableAllInputs() {
 }
 
 /* ----------------------------------------------------------------
-   Wiring it up. The course recommends addEventListener, so the
-   buttons are connected here rather than with onclick in the HTML.
+   Wiring it up. The buttons are connected here with addEventListener
+   rather than onclick in the HTML.
    ---------------------------------------------------------------- */
 window.addEventListener("load", function () {
   // start the 10-minute clock as soon as the page is loaded

@@ -5,7 +5,7 @@
    are the phone layout (small screen first). The two media
    queries at the end add the tablet layout at 640px and the
    desktop layout at 900px, so the page grows into more space
-   instead of being a desktop page squeezed onto a phone. */
+   instead of squeezing the desktop layout on mobile. */
 
 /* the colours used across the site, written as literals:
    navy #1f3a5f, body text #2c2c2c, link blue #2a5f8a,
@@ -25,7 +25,7 @@ a {
   color: #2a5f8a;
   text-decoration: none;
   /* a long URL (the references page has several) wraps instead of
-     pushing the whole page sideways on a phone */
+     pushing the whole page sideways on mobile */
   overflow-wrap: break-word;
 }
 
@@ -36,7 +36,7 @@ a:hover {
 
 /* images fit inside the page and never grow past their real
    size. max-width is used instead of width so a small image is
-   not stretched and blurred (Module 6a, adaptive images). */
+   not stretched and blurred . */
 img {
   display: block;
   max-width: 100%;
@@ -75,7 +75,7 @@ ul, ol {
   line-height: 1.7;
 }
 
-/* center the page bands. On a phone the band is the full width,
+/* center the page bands. On mobile the band is the full width,
    so width is left auto and only the padding is set. The tablet
    and desktop media queries below give them a width. */
 #main,
@@ -102,8 +102,8 @@ ul, ol {
 }
 
 /* ============================================================
-   MOBILE MENU  --  the toggle pattern (Module 6b)
-   On a phone the menu starts closed to save screen space. The
+   MOBILE MENU  --  the toggle pattern.
+   On mobile the menu starts closed to save screen space. The
    checkbox holds the open/closed state, the label is the
    hamburger button, and the :checked rule shows the menu when
    the box is ticked. No JavaScript is needed.
@@ -116,7 +116,7 @@ ul, ol {
   left: -9999px;
 }
 
-/* the visible button. It is only shown on a phone; the tablet
+/* the visible button. It is only shown on mobile; the tablet
    and desktop layouts hide it and show the full menu. */
 .nav-toggle-label {
   display: inline-block;
@@ -165,8 +165,8 @@ ul, ol {
   flex-direction: column;
 }
 
-/* each menu item is a little box. On a phone it fills the width
-   so the tap target is big (Module 6b, touch-friendly menu). */
+/* each menu item is a little box. On mobile it fills the width
+   so the tap target is big. */
 .main-nav a {
   display: block;
   color: #1f3a5f;
@@ -200,7 +200,7 @@ ul, ol {
 
 /* ============================================================
    TABLES  --  a wide table scrolls inside its own box instead
-   of making the whole page scroll sideways on a phone.
+   of making the whole page scroll sideways on mobile.
    ============================================================ */
 
 .table-wrap {
@@ -243,7 +243,7 @@ th {
    touch friendly in Milestone 3.
    ============================================================ */
 
-/* the row that holds the timer and the two buttons. On a phone
+/* the row that holds the timer and the two buttons. On mobile
    it stacks, so the timer is on its own line and the buttons
    are full width under it. */
 .quiz-bar {
@@ -254,7 +254,7 @@ th {
 }
 
 /* the 10-minute countdown. Its colour is set from JavaScript
-   (Module 5a: changing an element's style), so the red warning
+  , so the red warning
    state does not need a rule of its own here. */
 #timer {
   font-family: Consolas, monospace;
@@ -311,7 +311,7 @@ th {
 
 /* one choice in a radio or checkbox group. The whole row is the
    tap target, so a finger does not have to hit the small circle
-   (Module 6b, touch-friendly form controls). */
+  . */
 .option {
   display: flex;
   align-items: center;
@@ -353,7 +353,7 @@ select[multiple] {
   height: auto;
 }
 
-/* the submit (check) and reset buttons. On a phone they are
+/* the submit (check) and reset buttons. On mobile they are
    full width and tall enough for a finger. */
 .btn {
   font-size: 16px;
@@ -481,7 +481,7 @@ select[multiple] {
 
   /* the menu is a row that wraps if it runs out of room. The
      second selector keeps the row layout even if the box was
-     left ticked on a phone before the screen was widened. */
+     left ticked on mobile before the screen was widened. */
   .main-nav,
   .nav-toggle:checked ~ .main-nav {
     display: flex;
